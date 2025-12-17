@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-black text-slate-100 antialiased overflow-x-hidden;
+}
+
+* {
+  @apply selection:bg-neon-red/30 selection:text-white;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  @apply bg-black/60 backdrop-blur-xl border border-white/10 shadow-2xl;
+  box-shadow: 0 0 40px -10px rgba(0,0,0,0.5);
+}
+
+.glass-input {
+  @apply bg-white/5 border border-white/10 text-white placeholder:text-slate-500 focus:border-neon-green/50 focus:ring-1 focus:ring-neon-green/50 transition-all duration-300;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-neon-red to-rose-600 text-white shadow-lg shadow-neon-red/20 hover:shadow-neon-red/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 border-t border-white/20;
+}
+
+.btn-secondary {
+  @apply bg-white/5 text-white hover:bg-white/10 border border-white/10 hover:border-white/30 transition-all duration-300;
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(255, 31, 75, 0.5);
+}
+
+.neon-text-green {
+  text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Snow Animation */
+.snow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snow-layer {
+  position: absolute;
+  top: -100vh;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 200vh;
+  background: transparent;
+  animation: snowfall linear infinite;
+}
+
+/* Small Snow */
+.snow-1 {
+  width: 2px;
+  height: 2px;
+  opacity: 0.8;
+  box-shadow: 
+    10vw 10vh #fff, 20vw 80vh #fff, 30vw 20vh #fff, 40vw 60vh #fff, 50vw 10vh #fff,
+    60vw 90vh #fff, 70vw 30vh #fff, 80vw 50vh #fff, 90vw 10vh #fff, 5vw 40vh #fff,
+    15vw 70vh #fff, 25vw 20vh #fff, 35vw 90vh #fff, 45vw 30vh #fff, 55vw 60vh #fff,
+    65vw 10vh #fff, 75vw 80vh #fff, 85vw 40vh #fff, 95vw 70vh #fff, 2vw 20vh #fff,
+    12vw 50vh #fff, 22vw 90vh #fff, 32vw 10vh #fff, 42vw 40vh #fff, 52vw 70vh #fff,
+    62vw 20vh #fff, 72vw 50vh #fff, 82vw 80vh #fff, 92vw 30vh #fff, 8vw 60vh #fff,
+    18vw 10vh #fff, 28vw 50vh #fff, 38vw 80vh #fff, 48vw 20vh #fff, 58vw 40vh #fff,
+    68vw 70vh #fff, 78vw 10vh #fff, 88vw 50vh #fff, 98vw 80vh #fff, 3vw 30vh #fff,
+    10vw 110vh #fff, 20vw 180vh #fff, 30vw 120vh #fff, 40vw 160vh #fff, 50vw 110vh #fff,
+    60vw 190vh #fff, 70vw 130vh #fff, 80vw 150vh #fff, 90vw 110vh #fff, 5vw 140vh #fff,
+    15vw 170vh #fff, 25vw 120vh #fff, 35vw 190vh #fff, 45vw 130vh #fff, 55vw 160vh #fff,
+    65vw 110vh #fff, 75vw 180vh #fff, 85vw 140vh #fff, 95vw 170vh #fff, 2vw 120vh #fff;
+  animation-duration: 15s;
+}
+
+/* Medium Snow */
+.snow-2 {
+  width: 3px;
+  height: 3px;
+  opacity: 0.6;
+  box-shadow: 
+    15vw 15vh #fff, 35vw 45vh #fff, 55vw 85vh #fff, 75vw 25vh #fff, 95vw 65vh #fff,
+    25vw 75vh #fff, 45vw 35vh #fff, 65vw 95vh #fff, 85vw 55vh #fff, 5vw 5vh #fff,
+    15vw 115vh #fff, 35vw 145vh #fff, 55vw 185vh #fff, 75vw 125vh #fff, 95vw 165vh #fff,
+    25vw 175vh #fff, 45vw 135vh #fff, 65vw 195vh #fff, 85vw 155vh #fff, 5vw 105vh #fff;
+  animation-duration: 20s;
+  animation-delay: -5s;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+/* Santa Animation */
+@keyframes fly-santa {
+  0% {
+    transform: translateX(-20vw) translateY(5vh) rotate(-5deg) scale(0.6);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  25% {
+    transform: translateX(20vw) translateY(0) rotate(0deg) scale(0.7);
+  }
+  50% {
+    transform: translateX(50vw) translateY(5vh) rotate(5deg) scale(0.8);
+  }
+  75% {
+    transform: translateX(80vw) translateY(0) rotate(0deg) scale(0.9);
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(120vw) translateY(5vh) rotate(-5deg) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-fly-santa {
+  animation: fly-santa 30s linear infinite;
+}
